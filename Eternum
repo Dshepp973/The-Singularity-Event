@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somewhere Within: The Invenity Cosmic - Enhanced</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Tailwind Configuration - Cinematic Palette */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'obsidian': '#0D0518',
+                        'cosmic-purple': '#3A1E6A',
+                        'gold-accent': '#FFD700',
+                        'muted-gold': '#AA8D4E',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        title: ['Cinzel', 'serif'],
+                    },
+                    boxShadow: {
+                        'cosmic-glow': '0 0 15px rgba(255, 215, 0, 0.4), 0 0 30px rgba(58, 30, 106, 0.6)',
+                        'inner-obsidian': 'inset 0 0 10px rgba(0, 0, 0, 0.9)',
+                    },
+                }
+            }
+        }
+
+        body {
+            background-color: #0D0518;
+            color: #E0E0E0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Styles for the full-screen canvas (new) */
+        #cosmicWarp {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Keep it far behind the content */
+            pointer-events: none; /* Allows clicks to pass through to the main content */
+        }
+        
+        .section-separator {
+            border-bottom: 2px solid #3A1E6A;
+            box-shadow: 0 5px 15px rgba(58, 30, 106, 0.5);
+        }
+
+        .sticky-nav {
+            backdrop-filter: blur(8px);
+            background-color: rgba(13, 5, 24, 0.8); /* obsidian with transparency */
+            z-index: 50;
+        }
+
+        .scroll-down-arrow {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        /* CSS for subtle pulse effect on the primary DECODE button */
+        .decode-button-pulse {
+            animation: pulse-glow 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 215, 0, 0.5), 0 0 30px rgba(58, 30, 106, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(255, 215, 0, 0.8), 0 0 40px rgba(58, 30, 106, 0.9);
+            }
+        }
+
+        /* NEW: Cosmic Button Styling (Alien Ship/Tech Feel) */
+        .cosmic-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px; 
+            background-color: #3A1E6A; /* cosmic-purple */
+            color: #FFD700; /* gold-accent */
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3), 0 0 20px rgba(58, 30, 106, 0.5);
+            border: 2px solid #FFD700;
+        }
+
+        .cosmic-button:hover {
+            transform: scale(1.1);
+            background-color: #FFD700;
+            color: #0D0518; /* obsidian */
+            box-shadow: 0 0 15px #FFD700, 0 0 30px #3A1E6A;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- CANVAS FOR STAR WARP EFFECT -->
+    <canvas id="cosmicWarp"></canvas>
+    
+    <!-- Sticky Navigation Bar -->
+    <nav class="sticky top-0 w-full sticky-nav border-b border-cosmic-purple/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo/Title Snippet - LINKS TO INSTAGRAM -->
+                <a href="https://www.instagram.com/theinvenitycosmic/" target="_blank" class="flex-shrink-0 text-gold-accent font-title text-xl font-bold tracking-widest">
+                    INVENITY COSMIC
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#myth-intro" class="text-white/80 hover:text-gold-accent px-3 py-2 rounded-md text-sm font-medium transition duration-150">Mythos</a>
+                        <a href="#lore-panels" class="text-white/80 hover:text-gold-accent px-3 py-2 rounded-md text-sm font-medium transition duration-150">Characters</a>
+                        <a href="#connections" class="text-white/80 hover:text-gold-accent px-3 py-2 rounded-md text-sm font-medium transition duration-150">Connections</a>
+                        <a href="#flipbook" class="px-3 py-2 text-sm font-bold rounded-md bg-cosmic-purple hover:bg-gold-accent hover:text-obsidian text-gold-accent transition duration-300">
+                            DECODE
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Section 1: Hero Banner -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center py-24 px-4 text-center section-separator bg-obsidian/80 relative overflow-hidden">
+        
+        <!-- Header Text -->
+        <div class="z-10 max-w-4xl mx-auto">
+            <h1 class="font-title text-5xl sm:text-7xl lg:text-8xl font-black text-gold-accent mb-4 leading-tight shadow-cosmic-glow p-2 rounded-lg" style="text-shadow: 0 0 10px #FFD700;">
+                Somewhere Within: The Invenity Cosmic
+            </h1>
+            <p class="text-xl sm:text-2xl text-cosmic-purple font-semibold tracking-wider uppercase mb-8">
+                The Path of Puzzle MD & Baba MD Begins Here
+            </p>
+            <!-- Call-to-Action Text -->
+            <p class="text-lg text-white/70 max-w-2xl mx-auto mb-16 italic">
+                A mythical journey through inner dimensions, identity, and ancestral wisdom, revealed across multimedia forms.
+            </p>
+        </div>
+
+        <!-- Character Placeholder -->
+        <div class="relative w-72 h-96 mx-auto mb-16 shadow-cosmic-glow rounded-xl overflow-hidden border-2 border-gold-accent z-10">
+            <img src="https://placehold.co/288x384/3A1E6A/FFD700?text=V+(Baba+MD)+| Cosmic+Guide" 
+                 alt="Baba MD, dark-skinned, white-bearded, in white cosmic garments with gold accents and an Ankh necklace." 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <!-- Ankh Placeholder -->
+                <svg class="w-16 h-16 text-gold-accent animate-pulse" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C8.686 2 6 4.686 6 8v3H3v4h3v7h4v-7h4v7h4v-7h3v-4h-3V8c0-3.314-2.686-6-6-6zm0 2c2.206 0 4 1.794 4 4v3H8V8c0-2.206 1.794-4 4-4z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <a href="#myth-intro" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 text-gold-accent hover:text-white transition duration-300">
+            <svg class="w-8 h-8 scroll-down-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+        </a>
+
+    </section>
+
+    <!-- Section 2: Myth Introduction -->
+    <section id="myth-intro" class="py-20 px-4 bg-cosmic-purple/20 section-separator">
+        <div class="max-w-4xl mx-auto text-center p-8 bg-obsidian/70 rounded-2xl shadow-cosmic-glow border border-gold-accent/50">
+            <h2 class="font-title text-3xl text-gold-accent mb-6">INITIATING MYTHOS</h2>
+            <p class="text-lg text-white/90 leading-relaxed">
+                Behind every seeker is a teacher made of memory, spirit, and timeless roads. Somewhere Within tells the story of **Puzzle MD**, a young mind wrestling with worlds seen and unseen — and **Baba MD**, a cosmic guide woven from ancient wisdom. Together they travel through inner dimensions, unlocking the codes of identity, destiny, and transformation.
+                <br>
+                <span class="mt-4 block font-semibold text-gold-accent uppercase tracking-widest">This is the beginning of their journey.</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 3: Character Lore Panels -->
+    <section id="lore-panels" class="py-20 px-4 bg-obsidian/70 section-separator">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-title text-3xl text-center text-gold-accent mb-12">THE DECODERS</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                
+                <!-- Baba MD Card -->
+                <div class="p-8 rounded-xl border-4 border-cosmic-purple shadow-cosmic-glow bg-obsidian/50 hover:bg-obsidian transition duration-500">
+                    <h3 class="font-title text-4xl text-gold-accent mb-4 border-b border-muted-gold pb-2">BABA MD (V)</h3>
+                    <ul class="space-y-3 text-lg text-white/90 list-disc list-inside">
+                        <li>Ancient guide</li>
+                        <li>Keeper of the Inner Realms</li>
+                        <li>Embodiment of ancestral wisdom</li>
+                        <li>Connected to solar knowledge, cosmic memory, and the **“Purple Side of Space”**</li>
+                        <li>Appears when the student is ready to awaken</li>
+                    </ul>
+                </div>
+
+                <!-- Puzzle MD Card -->
+                <div class="p-8 rounded-xl border-4 border-cosmic-purple shadow-cosmic-glow bg-obsidian/50 hover:bg-obsidian transition duration-500">
+                    <h3 class="font-title text-4xl text-gold-accent mb-4 border-b border-muted-gold pb-2">PUZZLE MD</h3>
+                    <ul class="space-y-3 text-lg text-white/90 list-disc list-inside">
+                        <li>Young seeker navigating identity, pressure, and self-discovery</li>
+                        <li>Learns through glyphs, symbols, Hip-Hop storytelling, and ancestral messages</li>
+                        <li>His “MD” stands for **Memory Decoder**</li>
+                        <li>The key to unlocking the codes of transformation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Universe Connections -->
+    <section id="connections" class="py-20 px-4 bg-cosmic-purple/30 section-separator">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-title text-3xl text-center text-gold-accent mb-12">CONNECT TO THE UNIVERSE</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- 1. The HERU Mixtape -->
+                <a href="https://venomous2000.bandcamp.com/album/the-heru-mixtape-please-listen-to-my-demo-n" target="_blank" class="block p-6 rounded-lg bg-obsidian/60 border border-cosmic-purple hover:border-gold-accent transition duration-300 shadow-inner-obsidian">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <span class="text-3xl text-gold-accent">🎧</span>
+                        <h3 class="font-title text-2xl text-white">The HERU Mixtape</h3>
+                    </div>
+                    <p class="text-white/80 text-sm">Each chapter of the Invenity Cosmic is sonically aligned with tracks from the **HERU mixtape**, forming a dual experience of story and sound.</p>
+                </a>
+                
+                <!-- 2. The Docu-Series -->
+                <a href="https://youtube.com/playlist?list=PLP1OLphENW7McjtgkbV4mJCG6S5IyoKhf&si=WtP5wrC24q9K4mF5" target="_blank" class="block p-6 rounded-lg bg-obsidian/60 border border-cosmic-purple hover:border-gold-accent transition duration-300 shadow-inner-obsidian">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <span class="text-3xl text-gold-accent">🎬</span>
+                        <h3 class="font-title text-2xl text-white">The Docu-Series: Following the Path to My Self</h3>
+                    </div>
+                    <p class="text-white/80 text-sm">Explore the real-world journey behind the myth through travel logs, rituals, and the search for identity across continents.</p>
+                </a>
+
+                <!-- 3. GVI × V2G Connections -->
+                <a href="https://www.youtube.com/watch?v=XFRntvHI6oU" target="_blank" class="block p-6 rounded-lg bg-obsidian/60 border border-cosmic-purple hover:border-gold-accent transition duration-300 shadow-inner-obsidian">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <span class="text-3xl text-gold-accent">🌍</span>
+                        <h3 class="font-title text-2xl text-white">GVI × V2G Connections</h3>
+                    </div>
+                    <p class="text-white/80 text-sm">The Invenity Cosmic is intertwined with real-world work through the **Global Village Initiative** and **V2G Multimedia** — linking creativity, education, Hip-Hop, and African-centered global uplift.</p>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4.5: Subscribe CTA (Updated to Click-through) -->
+    <section id="subscribe-cta" class="py-16 px-4 bg-cosmic-purple/40 section-separator">
+        <div class="max-w-xl mx-auto text-center p-8 rounded-xl bg-obsidian/80 border-4 border-gold-accent/50 shadow-cosmic-glow">
+            <h2 class="font-title text-3xl text-gold-accent mb-6">DECODE ANCESTRAL MESSAGES</h2>
+            <p class="text-white/80 text-lg mb-8">
+                Join the inner circle to receive updates, exclusive glyphs, and the path to the next chapter. Click below to enter your cosmic frequency.
+            </p>
+            
+            <a href="https://mailchi.mp/fec11c0c83f8/new-subscribers" target="_blank"
+               class="inline-block w-full py-4 font-bold text-xl rounded-lg uppercase tracking-wider bg-cosmic-purple text-gold-accent 
+                      transition duration-300 transform hover:scale-[1.02] 
+                      border-2 border-gold-accent shadow-cosmic-glow hover:shadow-[0_0_25px_rgba(255,215,0,0.8)]">
+                SUBSCRIBE & RECEIVE GLYPH
+            </a>
+        </div>
+    </section>
+
+    <!-- Section 5: Enter the Flipbook (DECODE CHAPTER ONE Button Enhanced) -->
+    <section id="flipbook" class="py-24 px-4 bg-obsidian/90 text-center section-separator">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="font-title text-4xl text-gold-accent mb-6">Begin Your Journey</h2>
+            <p class="text-xl text-cosmic-purple font-semibold mb-8">
+                Click below to open the digital flipbook of the first chapter of Somewhere Within: The Singularity Event.
+            </p>
+            <a href="https://v2gmultimedia.aflip.in/THEINVENITYCOSMIC-TheSingularityEvent" target="_blank" 
+               class="inline-block px-16 py-5 text-2xl font-black rounded-full uppercase tracking-widest bg-gold-accent text-obsidian 
+                      transition duration-300 transform hover:scale-110 hover:bg-gold-accent/80 shadow-cosmic-glow decode-button-pulse">
+                DECODE CHAPTER ONE
+            </a>
+        </div>
+    </section>
+
+    <!-- Section 6: Footer (Social Buttons - Cosmic Communication Array) -->
+    <footer class="bg-cosmic-purple py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-lg font-title text-gold-accent mb-4">
+                V2G MULTIMEDIA | THE INVENITY COSMIC
+            </p>
+
+            <!-- New Cosmic Communication Array (Social Buttons) -->
+            <div class="flex justify-center space-x-6 mt-8">
+                <!-- 1. YouTube (Broadcast Dish) -->
+                <a href="https://youtube.com/playlist?list=PLP1OLphENW7McjtgkbV4mJCG6S5IyoKhf&si=WtP5wrC24q9K4mF5" target="_blank" title="YouTube - V2G Multimedia"
+                   class="cosmic-button">
+                    <!-- Geometric Broadcast/Ship Icon -->
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 8.5V15L12 21.5L2 15V8.5L12 2L22 8.5Z" />
+                        <path d="M7 12L12 15L17 12" />
+                        <path d="M12 2L12 21.5" />
+                    </svg>
+                </a>
+                
+                <!-- 2. Instagram (Alien Eye/Sensor) -->
+                <a href="https://www.instagram.com/theinvenitycosmic/" target="_blank" title="Instagram - Invenity Cosmic"
+                   class="cosmic-button">
+                    <!-- Geometric Eye/Sensor Icon -->
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="6" />
+                        <path d="M12 18V22" />
+                        <path d="M18 12H22" />
+                        <path d="M12 6V2" />
+                        <path d="M6 12H2" />
+                    </svg>
+                </a>
+                
+                <!-- 3. Facebook (Network Grid) - UPDATED LINK -->
+                <a href="https://www.facebook.com/" target="_blank" title="Facebook - Community Network"
+                   class="cosmic-button">
+                    <!-- Geometric Network Grid Icon -->
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <path d="M3 9H21" />
+                        <path d="M9 3V21" />
+                        <path d="M15 3V21" />
+                    </svg>
+                </a>
+
+                <!-- 4. Email/Subscribe (Stylized Glyph) - Linking to Mailchimp -->
+                <a href="https://mailchi.mp/fec11c0c83f8/new-subscribers" target="_blank" title="Subscribe/Contact"
+                   class="cosmic-button">
+                   <!-- Stylized Envelope/Glyph Icon -->
+                   <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1.5L21 6.5L12 11.5L3 6.5L12 1.5Z" />
+                        <path d="M21 6.5L12 12V21.5" />
+                        <path d="M3 6.5L12 12V21.5" />
+                   </svg>
+                </a>
+            </div>
+
+            <div class="mt-8 space-x-4 text-xs font-semibold text-white/50">
+                <span>#Nahuče</span>
+                <span>#NoWayToLose</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Canvas Star Warp Animation -->
+    <script>
+        window.onload = function() {
+            const canvas = document.getElementById('cosmicWarp');
+            const ctx = canvas.getContext('2d');
+            let w, h, center;
+            const numStars = 500;
+            const stars = [];
+            const speed = 1.2; 
+            const maxRadius = 300; 
+
+            // Function to resize canvas and recalculate center
+            function resizeCanvas() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                center = { x: w / 2, y: h / 2 };
+            }
+
+            // Star class for warp effect
+            class Star {
+                constructor() {
+                    this.reset();
+                    // Initial position is off-screen for a continuous effect
+                    this.z = Math.random() * w * 2; 
+                }
+
+                reset() {
+                    // Position X and Y are randomly distributed around the center
+                    this.x = Math.random() * w - center.x; 
+                    this.y = Math.random() * h - center.y;
+                    this.z = w; // Start far away
+                    this.px = this.x; // Previous X
+                    this.py = this.y; // Previous Y
+                    this.pz = this.z; // Previous Z
+                }
+
+                update() {
+                    // Store previous position for drawing streaks
+                    this.px = this.x;
+                    this.py = this.y;
+                    this.pz = this.z;
+
+                    // Move star closer
+                    this.z -= speed;
+
+                    // Reset if star passes the camera
+                    if (this.z < 1) { 
+                        this.reset();
+                    }
+                }
+
+                draw() {
+                    // Calculate 2D position based on 3D perspective
+                    const x = this.x / this.z * maxRadius + center.x;
+                    const y = this.y / this.z * maxRadius + center.y;
+                    
+                    // Previous 2D position for drawing the streak
+                    const px = this.px / this.pz * maxRadius + center.x;
+                    const py = this.py / this.pz * maxRadius + center.y;
+
+                    // Opacity and size depend on distance (z)
+                    const size = (w / this.z) * 1.5;
+                    const alpha = 1 - (this.z / w) * 0.8; // Fades out in the distance
+
+                    ctx.beginPath();
+                    
+                    // Choose color based on distance for depth effect
+                    let color;
+                    if (this.z < w / 4) {
+                        color = '#FFD700'; // Gold/bright for close stars
+                    } else if (this.z < w / 2) {
+                        color = '#E0E0E0'; // White for mid-distance
+                    } else {
+                        color = '#3A1E6A'; // Cosmic Purple for distant/fading stars
+                    }
+
+                    ctx.strokeStyle = `rgba(${parseInt(color.slice(1,3), 16)}, ${parseInt(color.slice(3,5), 16)}, ${parseInt(color.slice(5,7), 16)}, ${alpha})`;
+                    ctx.lineWidth = size;
+                    ctx.lineCap = 'round';
+                    
+                    // Draw the line (streak) from previous position to current position
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(x, y);
+                    ctx.stroke();
+
+                    // Reset star if it moves outside the viewport (prevents drawing streaks across the whole screen)
+                    if (x < 0 || x > w || y < 0 || y > h) {
+                         this.reset();
+                    }
+                }
+            }
+
+            // Initialize stars
+            function initStars() {
+                for (let i = 0; i < numStars; i++) {
+                    stars.push(new Star());
+                }
+            }
+
+            // Animation Loop
+            function animate() {
+                requestAnimationFrame(animate);
+
+                // Clear canvas with black background (trail effect)
+                ctx.fillStyle = 'rgba(13, 5, 24, 0.2)'; // Use partial opacity for a subtle motion blur/trail effect
+                ctx.fillRect(0, 0, w, h);
+
+                // Draw and update stars
+                for (let i = 0; i < numStars; i++) {
+                    stars[i].update();
+                    stars[i].draw();
+                }
+            }
+
+            // Start everything
+            resizeCanvas();
+            initStars();
+            animate();
+
+            window.addEventListener('resize', resizeCanvas);
+        };
+    </script>
+</body>
+</html>
